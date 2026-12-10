@@ -50,6 +50,8 @@
     });
     viewer.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('fade'), 400));
     setTimeout(() => document.getElementById('loader').classList.add('fade'), 10000);
+    // the model may have loaded before this script ran (defer)
+    if (viewer.loaded) document.getElementById('loader').classList.add('fade');
 
     /* move camera, take the shorter way round */
     function moveCamera(targetOrbit, targetCenter, fov) {
