@@ -24,18 +24,20 @@
 ## Project Structure
 
 ```text
-colnago-y1rs/
+AeroMesh/
 ├── Models/
 │   └── y1rs.glb              # 3d bike model
 ├── Pictures/                 # assets
-│   ├── colnago_logo.png      
-│   ├── leftmouseclick.png    
+│   ├── colnago_logo.png
+│   ├── leftmouseclick.png
 │   ├── rightmouseclick.png
-|   ├── scrollbutton.png
+│   ├── scrollbutton.png
 │   └── y1rs.png
-├── index.html                # Main file
-├── LICENSE                  
-└── README.md                
+├── app.js                    # viewer, hotspots, camera
+├── index.html                # page markup
+├── styles.css                # styles
+├── LICENSE
+└── README.md
 ```
 
 ## Running the Project Locally
