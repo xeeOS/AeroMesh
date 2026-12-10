@@ -155,7 +155,7 @@
       z-index: 9999;
       pointer-events: none;
       display: none;
-      /* Re-hidden for production! */
+      /* keep hidden */
       white-space: pre-wrap;
       backdrop-filter: blur(10px);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -598,16 +598,16 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      /* space between vertical hint groups */
+      /* gap between hint groups */
       pointer-events: none;
-      /* Let clicks pass through to the model-viewer */
+      /* clicks pass through to the model */
     }
 
     .hint-pair {
       display: flex;
       align-items: center;
       gap: 10px;
-      /* Small gap between icon and text */
+      /* gap between icon and text */
     }
 
     .hint-icon {
@@ -615,12 +615,12 @@
       /* small size */
       width: auto;
       opacity: 0.18;
-      /* Retains the text opacity for visual balance */
+      /* keep text opacity */
       transition: opacity 0.3s var(--ease);
     }
 
     .hint-desc {
-      /* Re-apply previous text styles */
+      /* text */
       font-size: 9.5px;
       font-weight: 300;
       letter-spacing: 0.22em;
@@ -634,7 +634,7 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      /* Tight spacing between the two left-click instructions */
+      /* tighter gap between the two left-click lines */
     }
 
     .hint {

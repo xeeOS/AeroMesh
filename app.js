@@ -1,9 +1,9 @@
     const viewer = document.getElementById('viewer');
 
-    // Prevent standard right-click menu so user can smoothly pan the canvas
+    // stop the right-click menu so right-drag can pan
     viewer.addEventListener('contextmenu', e => e.preventDefault());
 
-    /* DEV OVERLAY SCRIPT */
+    /* dev overlay */
     const devOrbit = document.getElementById('dev-orbit');
     const devTarget = document.getElementById('dev-target');
 
@@ -51,7 +51,7 @@
     viewer.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('fade'), 400));
     setTimeout(() => document.getElementById('loader').classList.add('fade'), 10000);
 
-    /* Camera Function (Shortest Path Math) */
+    /* move camera, take the shorter way round */
     function moveCamera(targetOrbit, targetCenter, fov) {
       const currentOrbit = viewer.getCameraOrbit();
       const parts = targetOrbit.split(' ');
@@ -70,34 +70,34 @@
       viewer.fieldOfView = fov;
     }
 
-    /*Hotspot Clicks */
+    /* hotspot clicks */
     let startX = 0;
     let startY = 0;
 
     viewer.addEventListener('pointerdown', (e) => {
-      // Prevent middle-click (scroll wheel click) from doing anything
+      // ignore middle click
       if (e.button === 1) {
         e.preventDefault();
         return;
       }
 
-      // Record the starting position when the mouse is pressed
+      // remember where the press started
       startX = e.clientX;
       startY = e.clientY;
     });
 
     viewer.addEventListener('click', e => {
-      // Calculate how far the mouse moved between press and release
+      // how far the mouse moved
       const moveX = Math.abs(e.clientX - startX);
       const moveY = Math.abs(e.clientY - startY);
 
-      // If the cursor moved more than 5 pixels, it was a drag! 
-      // We return early so the hotspot panel doesn't close.
+      // moved more than 5px, so it is a drag
+      // keep the panel open
       if (moveX > 5 || moveY > 5) {
         return;
       }
 
-      // Otherwise, it was a clean click. Proceed as normal.
+      // normal click
       const btn = e.target.closest('.Hotspot');
 
       if (btn) {
@@ -176,19 +176,19 @@
     function navigateHotspot(direction) {
       if (!activeBtn) return;
 
-      // Get current index from the data-count attribute
+      // current index
       const currentIndex = parseInt(activeBtn.dataset.count);
       let newIndex = currentIndex + direction;
 
-      // Wrap around if they hit the end or beginning
+      // wrap at either end
       if (newIndex >= allHotspots.length) newIndex = 0;
       if (newIndex < 0) newIndex = allHotspots.length - 1;
 
-      // Find the specific hotspot button that matches the new index
+      // find the button for the new index
       const targetHotspot = allHotspots.find(h => parseInt(h.dataset.count) === newIndex);
 
       if (targetHotspot) {
-        // Trigger your existing open function!
+        // open it
         openSpot(targetHotspot);
       }
     }
